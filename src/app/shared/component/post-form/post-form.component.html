@@ -1,0 +1,35 @@
+<form #postForm="ngForm" (ngSubmit)="onPostAdd()">
+    <div class="form-group">
+        <label for="title">title*</label>
+        <input 
+        required
+        ngModel
+        #title="ngModel"
+        name="title"
+        type="text" class="form-control">
+    </div>
+
+     <div class="form-group">
+        <label for="body">body*</label>
+        <textarea 
+        rows="4"
+        required
+        ngModel
+        #body="ngModel"
+        name="body"
+        type="text" class="form-control">
+
+        </textarea>
+    </div>
+
+    <button 
+    *ngIf="!IsinEditMode"
+    [disabled]="postForm.invalid"
+    mat-raised-button color="primary">Add button</button>
+
+    <button 
+    *ngIf="IsinEditMode"
+    (click)="onUpdate()"
+    type="button"
+    mat-raised-button color="primary">update button</button>
+</form>
